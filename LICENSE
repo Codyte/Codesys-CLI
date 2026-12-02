@@ -1,0 +1,15 @@
+Copyright © 2026 START Automação Industrial Ltda (CNPJ 67.756.261/0001-07). All rights reserved.
+
+This software and its source code are proprietary and confidential. No license, express or implied,
+is granted to use, copy, modify, merge, publish, distribute, sublicense, or sell copies of this
+software, in whole or in part, without the prior written permission of the copyright holder.
+
+CODESYS is a registered trademark of CODESYS GmbH. MasterTool IEC XE, EcoStruxure Machine Expert,
+and all other OEM IDE names are trademarks of their respective owners. This software is an
+independent product and is not affiliated with, authorized by, sponsored by, or endorsed by
+CODESYS GmbH or any OEM vendor. It drives a user's separately licensed CODESYS or OEM IDE
+installation through its public headless scripting interface (and includes an independent offline
+PLCopen XML / Structured Text analyzer), and redistributes zero CODESYS or OEM binaries or
+libraries.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED.
