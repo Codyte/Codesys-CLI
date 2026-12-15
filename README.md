@@ -75,6 +75,16 @@ Physical PLC IP addresses are refused by `LoopbackGuard` (exit code 2).
 
 See [docs/VERBS.md](docs/VERBS.md) for all **41 verbs**, options, and exit codes (`0` success, `1` runtime error, `2` usage/guard error, `3` I/O error).
 
+## Technical Documentation
+
+- [docs/VERBS.md](docs/VERBS.md) — Complete CLI verb reference, options, and exit codes
+- [docs/INSTALL.md](docs/INSTALL.md) — Installation, prerequisites, and environment setup
+- [docs/BATCH.md](docs/BATCH.md) — Single-boot batch pipeline examples and step schemas
+- [docs/AGENTS.md](docs/AGENTS.md) — AI agent operating manual and safety invariants
+- [docs/SKILL.md](docs/SKILL.md) — Agent skill reference and workflow quickstart
+- [docs/EULA.md](docs/EULA.md) — End-User License Agreement (EULA)
+- [CHANGELOG.md](CHANGELOG.md) — Release history and version notes
+
 ## Support & Commercial Licensing
 
 - Product page & 14-day free trial: [startautomation.com.br/en/codesys-cli/](https://startautomation.com.br/en/codesys-cli/)

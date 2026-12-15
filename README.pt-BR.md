@@ -43,6 +43,16 @@ codesys help --search "plcopen"
 
 Consulte [docs/VERBS.md](docs/VERBS.md) para os **41 verbos**, opções e códigos de saída (`0` sucesso, `1` erro de execução, `2` erro de uso/guarda, `3` erro de E/S).
 
+## Documentação Técnica
+
+- [docs/VERBS.md](docs/VERBS.md) — Referência completa de verbos da CLI, opções e códigos de saída
+- [docs/INSTALL.md](docs/INSTALL.md) — Instalação, pré-requisitos e configuração do ambiente
+- [docs/BATCH.md](docs/BATCH.md) — Exemplos de pipelines `batch` em boot único e esquemas de passos
+- [docs/AGENTS.md](docs/AGENTS.md) — Manual operacional e invariantes de segurança para agentes de IA
+- [docs/SKILL.md](docs/SKILL.md) — Referência da skill e guia rápido de fluxos de trabalho
+- [docs/EULA.md](docs/EULA.md) — Contrato de Licença de Usuário Final (EULA)
+- [CHANGELOG.md](CHANGELOG.md) — Histórico de versões e notas de lançamento
+
 ## Suporte e Licenciamento Comercial
 
 - Página do produto e teste de 14 dias: [startautomation.com.br/codesys-cli/](https://startautomation.com.br/codesys-cli/)
