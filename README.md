@@ -91,4 +91,5 @@ See [docs/VERBS.md](docs/VERBS.md) for all **41 verbs**, options, and exit codes
 - Buy perpetual license: [startautomation.com.br/codesys-cli/comprar](https://startautomation.com.br/codesys-cli/comprar)
 - EULA: [startautomation.com.br/codesys-cli/eula](https://startautomation.com.br/codesys-cli/eula)
 - Security policy: [SECURITY.md](SECURITY.md)
+- Ecosystem directory: [awesome-plc-skills](https://github.com/Codyte/awesome-plc-skills) — curated list of AI agent skills, deterministic CLIs, MCP bridges, and protocol gateways for PLC, HMI, and industrial automation engineering
 - Contact: `contato@startautomation.com.br`

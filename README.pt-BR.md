@@ -59,4 +59,5 @@ Consulte [docs/VERBS.md](docs/VERBS.md) para os **41 verbos**, opções e códig
 - Comprar licença perpétua: [startautomation.com.br/codesys-cli/comprar](https://startautomation.com.br/codesys-cli/comprar)
 - Contrato de licença (EULA): [startautomation.com.br/codesys-cli/eula](https://startautomation.com.br/codesys-cli/eula)
 - Política de segurança: [SECURITY.md](SECURITY.md)
+- Ecossistema de IA para automação: [awesome-plc-skills](https://github.com/Codyte/awesome-plc-skills) — lista curada de skills para agentes de IA, CLIs determinísticas, bridges MCP e gateways de protocolo para CLP, IHM e automação industrial
 - Contato: `contato@startautomation.com.br`
