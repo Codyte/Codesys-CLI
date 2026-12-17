@@ -1,21 +1,22 @@
 <!-- ====================== BEGIN NAV INDEX ====================== -->
 <!-- NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex) -->
-<!--   L21      80B  Changelog -->
-<!--   L25      17B  [Unreleased] -->
-<!--   L27     3.1K  [0.10.0] - 2026-12-15 -->
-<!--   L54     5.0K  [0.9.0] - 2026-12-15 -->
-<!--   L89     4.0K  [0.8.0] - 2026-12-15 -->
-<!--   L119    184B  [0.7.0] - 2026-12-11 -->
-<!--   L125    418B  [0.6.2] - 2026-12-08 -->
-<!--   L132    358B  [0.6.1] - 2026-12-07 -->
-<!--   L137    326B  [0.6.0] - 2026-12-06 -->
-<!--   L148    418B  [0.5.1] - 2026-12-05 -->
-<!--   L156    411B  [0.5.0] - 2026-12-05 -->
-<!--   L167    233B  [0.4.1] - 2026-12-04 -->
-<!--   L172    2.2K  [0.4.0] - 2026-12-03 -->
-<!--   L191    1.5K  [0.3.0] - 2026-12-02 -->
-<!--   L201    2.0K  [0.2.0] - 2026-12-02 -->
-<!--   L225    326B  [0.1.0] - Phase 0 Bootstrap -->
+<!--   L22      80B  Changelog -->
+<!--   L26      17B  [Unreleased] -->
+<!--   L28     2.7K  [0.10.1] - 2026-12-17 -->
+<!--   L47     3.1K  [0.10.0] - 2026-12-15 -->
+<!--   L74     5.0K  [0.9.0] - 2026-12-15 -->
+<!--   L109    4.0K  [0.8.0] - 2026-12-15 -->
+<!--   L139    184B  [0.7.0] - 2026-12-11 -->
+<!--   L145    418B  [0.6.2] - 2026-12-08 -->
+<!--   L152    358B  [0.6.1] - 2026-12-07 -->
+<!--   L157    326B  [0.6.0] - 2026-12-06 -->
+<!--   L168    418B  [0.5.1] - 2026-12-05 -->
+<!--   L176    411B  [0.5.0] - 2026-12-05 -->
+<!--   L187    233B  [0.4.1] - 2026-12-04 -->
+<!--   L192    2.2K  [0.4.0] - 2026-12-03 -->
+<!--   L211    1.5K  [0.3.0] - 2026-12-02 -->
+<!--   L221    2.0K  [0.2.0] - 2026-12-02 -->
+<!--   L245    326B  [0.1.0] - Phase 0 Bootstrap -->
 <!-- ======================= END NAV INDEX ======================= -->
 
 # Changelog
@@ -23,6 +24,25 @@
 All notable changes to `CODESYS-CLI` are documented in this file.
 
 ## [Unreleased]
+
+## [0.10.1] - 2026-12-17
+
+### Fixed
+
+- `env`: detect Altus `MT8500.exe` (MasterTool IEC XE 3.22 / 3.78) as the preferred IDE executable instead of auxiliary helper binaries (`DiagnosisToolLauncher.exe`, `IECVarAccessBrowsingProxy.exe`), and prioritize folder-named executables before generic fallback.
+- `diag`: detect running `MT8500` and additional OEM IDE processes (`MasterToolIECXE`, `e!COCKPIT`, `WPS`, `AutomationBuilder`, `PLCDesigner`) under `ide_processes`, and warn in `path_shadow` when `%USERPROFILE%\.local\bin` or the `codesys` shim is missing from `PATH`.
+- `rules-check` (`PLC008`): recognize FB instances declared via `InterfaceAsPlainText`, DUT struct fields, or `FB_init(...)` constructor arguments so active FBs are not flagged as orphans.
+- `lint-st` / `spec-build --strict` (`ST004`): only count logical `AND`/`OR` operators inside conditional headers (`IF`/`ELSIF`/`WHILE`/`UNTIL`), eliminating false positives on flat boolean alarm summary assignments.
+- Ring-1 headless script runner: split step dispatch into top-level per-action handlers so IronPython 2.7 (Altus MT8500 3.22) never hits the 128-closure `MutableTuple` compiler crash during `index-sync`, `run`, or `batch`.
+- `index-sync`: validate exported PLCopen XML well-formedness, automatically fall back to Application/code-only PLCopen XML export when a hardware `Device` devdesc is missing (so LD/FBD call graphs still populate), detect open `.~u` IDE lock files, surface `plcOpenError` / warnings cleanly, and never persist truncated `plcopen.xml` files.
+- `spec-build` & `gen-gvl`: emit `<globalVars>` under root `<project><addData>` for Schneider SoMachine V4.3 and Altus MT9000 PLCopen TC6 import parity.
+
+### Changed
+
+- `index-query --kind pous` (plus `summary`, `pou`, `unused`, and `impact`): report POU `language` (`ST`, `LD`, `FBD`, `SFC`, `CFC`), `isGraphical`, `networkCount`, `blockCount`, and ordered graphical `calls` for LD/FBD/CFC POUs; `index-query --kind pou` additionally extracts offline graphical comments, contacts, coils, and `<connector>`-resolved block pin maps (`inputs`/`outputs`).
+- `write-pou`: support `--kind GVL` and `--kind DUT` for in-place declaration updates preserving `{attribute 'qualified_only'}` and multi-section `VAR_GLOBAL` / `RETAIN` / `PERSISTENT` blocks.
+- `index-query --kind tree`: return a compact indented `lines` view tagged by node role (`[device]`, `[app]`, `[PRG/LD]`, `[GVL]`, `[DUT]`, `[task]`) so medium/large project trees stay well within the 9,500 B inline output budget.
+- `index-query --kind libraries`: separate project-referenced `projectLibraries` from global repository `libraries` and cap unfiltered repository listings at 40 entries to avoid output budget spills.
 
 ## [0.10.0] - 2026-12-15
 
