@@ -1,22 +1,23 @@
 <!-- ====================== BEGIN NAV INDEX ====================== -->
 <!-- NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex) -->
-<!--   L22      80B  Changelog -->
-<!--   L26      17B  [Unreleased] -->
-<!--   L28     2.7K  [0.10.1] - 2026-12-17 -->
-<!--   L47     3.1K  [0.10.0] - 2026-12-15 -->
-<!--   L74     5.0K  [0.9.0] - 2026-12-15 -->
-<!--   L109    4.0K  [0.8.0] - 2026-12-15 -->
-<!--   L139    184B  [0.7.0] - 2026-12-11 -->
-<!--   L145    418B  [0.6.2] - 2026-12-08 -->
-<!--   L152    358B  [0.6.1] - 2026-12-07 -->
-<!--   L157    326B  [0.6.0] - 2026-12-06 -->
-<!--   L168    418B  [0.5.1] - 2026-12-05 -->
-<!--   L176    411B  [0.5.0] - 2026-12-05 -->
-<!--   L187    233B  [0.4.1] - 2026-12-04 -->
-<!--   L192    2.2K  [0.4.0] - 2026-12-03 -->
-<!--   L211    1.5K  [0.3.0] - 2026-12-02 -->
-<!--   L221    2.0K  [0.2.0] - 2026-12-02 -->
-<!--   L245    326B  [0.1.0] - Phase 0 Bootstrap -->
+<!--   L23      80B  Changelog -->
+<!--   L27      17B  [Unreleased] -->
+<!--   L29     2.0K  [0.11.0] - 2026-12-20 -->
+<!--   L49     2.7K  [0.10.1] - 2026-12-17 -->
+<!--   L68     3.1K  [0.10.0] - 2026-12-15 -->
+<!--   L95     5.0K  [0.9.0] - 2026-12-15 -->
+<!--   L130    4.0K  [0.8.0] - 2026-12-15 -->
+<!--   L160    184B  [0.7.0] - 2026-12-11 -->
+<!--   L166    418B  [0.6.2] - 2026-12-08 -->
+<!--   L173    358B  [0.6.1] - 2026-12-07 -->
+<!--   L178    326B  [0.6.0] - 2026-12-06 -->
+<!--   L189    418B  [0.5.1] - 2026-12-05 -->
+<!--   L197    411B  [0.5.0] - 2026-12-05 -->
+<!--   L208    233B  [0.4.1] - 2026-12-04 -->
+<!--   L213    2.2K  [0.4.0] - 2026-12-03 -->
+<!--   L232    1.5K  [0.3.0] - 2026-12-02 -->
+<!--   L242    2.0K  [0.2.0] - 2026-12-02 -->
+<!--   L266    326B  [0.1.0] - Phase 0 Bootstrap -->
 <!-- ======================= END NAV INDEX ======================= -->
 
 # Changelog
@@ -24,6 +25,26 @@
 All notable changes to `CODESYS-CLI` are documented in this file.
 
 ## [Unreleased]
+
+## [0.11.0] - 2026-12-20
+
+### Added
+
+- `io-manifest` (Ring 0, verb 54): export deterministic `io-manifest/v1` JSON (no wall-clock timestamps, sorted by `(tag, address)`) from PLCopen TC6 XML, GVL/ST/EXP text, or directories, and audit PLC signals against an external `io-manifest/v1` (`--audit MANIFEST [--strict] [--out FILE]`) emitting canonical `MISSING_IN_PLC`, `ADDRESS_MISMATCH`, and `DIRECTION_MISMATCH` defects with `%IX0.0`/`%I0.0` cross-CLI parity normalization.
+- `inspect-archive`: decode binary `.object` blobs (UTF-8 and UTF-16LE runs) inside locked CODESYS V3 / SoMachine `.library` archives to recover ST declarations and implementation bodies stored outside the plain string table (`--extract-st` and `binaryObjectStCount`).
+- `sim-run`: add `--unforce-on-exit` flag (for both `--steps` and `--suite`) to automatically clear forced SoftPLC variables in the `finally` block before logout.
+- `env`: add `--no-cache` flag to bypass the 5-minute discovery cache on demand.
+
+### Changed
+
+- Ring 0 PLCopen XML and ST analysis (`parse-plcopen`, `diff-plcopen`, `lint-st`, `rules-check`, `graph-plcopen`, `check-st-refactor`): unify BOM-safe TC6 XML loading, recursive type decoding (`ARRAY`/`POINTER`/`REFERENCE`/`STRING`), and shared IEC 61131-3 ST tokenization (nested `(* ... *)` comments and escaped strings).
+- `changelog` and `feedback` (`PossiblyFixed`): delegate `CHANGELOG.md` parsing, filtering, querying, and matching to the canonical shared `Start.Cli.Kit.CliChangelogEngine`, and sync `scripts/changelog-public.py`.
+
+### Fixed
+
+- `diag`: verify presence of the SoMachine V4.3 `ILicensingIntegration` plugin (`7fe1b7e1`) inside `LogicBuilder-*.cache` (text or binary GUID) and warn with `F015` recovery steps when absent.
+- Ring 1 / Ring 2 preflight: validate `--profile` in Ring 0 (`< 10 ms`) against static IDE profiles before headless IDE boot, returning exit `2` (`invalid-profile`) with the exact valid profile list on typos.
+- `feedback`: eliminate quadratic regex backtracking during diagnostic text redaction.
 
 ## [0.10.1] - 2026-12-17
 

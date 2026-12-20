@@ -4,7 +4,7 @@
 <!-- NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex) -->
 <!--   L10     639B  AGENTS.md — Operating Manual for CODESYS-CLI (`codesys`) -->
 <!--   L21     826B  1. Calling the CLI -->
-<!--   L37     1.6K  2. Three-Ring Model (53 Verbs) -->
+<!--   L37     1.6K  2. Three-Ring Model (55 Verbs) -->
 <!--   L57     2.1K  3. Core Invariants -->
 <!--   L84     233B  4. Exit Codes -->
 <!-- ======================= END NAV INDEX ======================= -->
@@ -17,7 +17,7 @@ and Bosch Rexroth). It communicates via strict JSON and opens no outbound intern
 except explicit `codesys feedback --apply` or `codesys update --apply` / license activation.
 
 - Entry point for Claude/skills hosts: [SKILL.md](SKILL.md)
-- Auto-generated verb signatures (53 verbs): [docs/VERBS.md](docs/VERBS.md)
+- Auto-generated verb signatures (55 verbs): [docs/VERBS.md](docs/VERBS.md)
 - Product blueprint: [docs/PRODUCT.md](docs/PRODUCT.md)
 
 ## 1. Calling the CLI
@@ -36,14 +36,14 @@ pwsh -NoProfile -File scripts/codesys.ps1 index-query --project path/to/Demo.pro
 pwsh -NoProfile -File scripts/codesys.ps1 batch --project path/to/Demo.project --steps @batch/audit-project.json
 ```
 
-## 2. Three-Ring Model (53 Verbs)
+## 2. Three-Ring Model (55 Verbs)
 
-- **Ring 0 (Offline Pure C#, < 100 ms, 24 verbs):** No IDE, no COM, no SoftPLC. Safe to run
+- **Ring 0 (Offline Pure C#, < 100 ms, 26 verbs):** No IDE, no COM, no SoftPLC. Safe to run
   concurrently. Includes `version`, `changelog`, `license`, `help` (`--json`, `--ring`, `--schema`, `--search`),
   `kb` (`--oem`), `capabilities`, `diag`, `env`, `spec-build`, `parse-plcopen`, `diff-plcopen`, `gen-pou`,
   `gen-gvl`, `gen-dut`, `graph-plcopen`, `lint-st`, `rules-check` (`PLC001`–`PLC014`), `check-st-refactor`,
-  `inspect-archive`, `export-doc`, `index-sync` (cold sync uses Ring 1 once; warm hit < 100 ms), `index-query`,
-  `init`, and `feedback`.
+  `inspect-archive`, `export-doc`, `io-manifest`, `index-sync` (cold sync uses Ring 1 once; warm hit < 100 ms), `index-query`,
+  `init`, `daemon`, and `feedback`.
 - **Ring 1 (Headless IDE Scripting — Active, 25 verbs):** Drives `CODESYS.exe` or OEM IDE
   executables (Altus `MT9000.exe`, Schneider `Central.exe` / SoMachine V4.3) via
   single-boot `run` / `batch` (`--steps`, `--stop-on-error`, including `ensure-app`, `set-sim-mode`, and `export-snapshot`)

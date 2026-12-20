@@ -15,7 +15,7 @@ allowed-tools: Bash(codesys diag:*) Bash(codesys help:*) Bash(codesys capabiliti
 <!--   L21     413B  CODESYS-CLI (`codesys`) -->
 <!--   L30     261B  1. Boot Sequence (Ring 0, < 100 ms) -->
 <!--   L40     301B  2. Discover Verbs & Schemas (PT / EN) -->
-<!--   L52     1.3K  3. Three-Ring Architecture (53 Verbs) -->
+<!--   L52     1.3K  3. Three-Ring Architecture (55 Verbs) -->
 <!--   L60     1.1K  4. Recommended Workflows -->
 <!--   L70     1.2K  5. Non-Negotiable Rules -->
 <!-- ======================= END NAV INDEX ======================= -->
@@ -26,7 +26,7 @@ Drive CODESYS V3.5 and OEM distributions with deterministic JSON output (`v2` en
 PLCopen XML / ST / spec compilation, cached project snapshots, and single-boot headless batching.
 
 Full operating manual and invariants: [AGENTS.md](AGENTS.md).
-Auto-generated verb catalog (53 verbs): [docs/VERBS.md](docs/VERBS.md).
+Auto-generated verb catalog (55 verbs): [docs/VERBS.md](docs/VERBS.md).
 Product blueprint: [docs/PRODUCT.md](docs/PRODUCT.md).
 
 ## 1. Boot Sequence (Ring 0, < 100 ms)
@@ -51,11 +51,11 @@ codesys help spec-build --schema
 codesys help run --schema
 ```
 
-## 3. Three-Ring Architecture (53 Verbs)
+## 3. Three-Ring Architecture (55 Verbs)
 
 | Ring | Engine | Cost | Scope |
 |---|---|---|---|
-| **Ring 0** (24) | Pure C# (`net8.0`), zero IDE | < 100 ms (warm) | `version`, `changelog`, `license`, `help` (`--json`/`--ring`/`--schema`), `kb` (`--oem`), `capabilities`, `diag`, `env`, `spec-build`, `parse-plcopen`, `diff-plcopen`, `gen-pou`, `gen-gvl`, `gen-dut`, `graph-plcopen`, `lint-st`, `rules-check` (`PLC001`–`PLC014`), `check-st-refactor`, `inspect-archive`, `export-doc`, `index-sync`, `index-query`, `init`, `feedback` |
+| **Ring 0** (26) | Pure C# (`net8.0`), zero IDE | < 100 ms (warm) | `version`, `changelog`, `license`, `help` (`--json`/`--ring`/`--schema`), `kb` (`--oem`), `capabilities`, `diag`, `env`, `spec-build`, `parse-plcopen`, `diff-plcopen`, `gen-pou`, `gen-gvl`, `gen-dut`, `graph-plcopen`, `lint-st`, `rules-check` (`PLC001`–`PLC014`), `check-st-refactor`, `inspect-archive`, `export-doc`, `io-manifest`, `index-sync`, `index-query`, `init`, `daemon`, `feedback` |
 | **Ring 1** (25) | Headless IDE (`--noUI --runscript`) | ~10–25 s boot | Single-boot `run`/`batch` (`--steps`, `--stop-on-error`) plus `tree`, `export-plcopen`, `import-plcopen`, `compile`, `save`, `export-native`, `import-native`, `save-archive`, `list-libraries`, `list-tasks`, `configure-task`, `list-devices`, `io-map`, `read-pou`, `write-pou`, `project-info`, `device-params`, `manage-object`, `lib-manage`, `textlist`, `recipe`, `diff-project`, `imagepool` |
 | **Ring 2** (4) | SoftPLC (`CODESYSControlService`) & OPC UA | Local runtime | Loopback-guarded `sim-status`, `sim-run` (incl. `force-vars`, `unforce-all`, `list-forced`, `boot-app`, `list-files`, `trace-capture`), granular `opcua-config` (`--list-symbols`, `--expose`, `--hide`, `--direct-io`), and `trace` (`list`, `inspect`, `configure`, `capture`) |
 
