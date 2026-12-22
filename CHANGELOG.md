@@ -1,24 +1,25 @@
 <!-- ====================== BEGIN NAV INDEX ====================== -->
 <!-- NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex) -->
-<!--   L24      80B  Changelog -->
-<!--   L28      17B  [Unreleased] -->
-<!--   L30     1.2K  [0.12.0] - 2026-12-22 -->
-<!--   L42     2.0K  [0.11.0] - 2026-12-20 -->
-<!--   L62     2.7K  [0.10.1] - 2026-12-17 -->
-<!--   L81     3.1K  [0.10.0] - 2026-12-15 -->
-<!--   L108    5.0K  [0.9.0] - 2026-12-15 -->
-<!--   L143    4.0K  [0.8.0] - 2026-12-15 -->
-<!--   L173    184B  [0.7.0] - 2026-12-11 -->
-<!--   L179    418B  [0.6.2] - 2026-12-08 -->
-<!--   L186    358B  [0.6.1] - 2026-12-07 -->
-<!--   L191    326B  [0.6.0] - 2026-12-06 -->
-<!--   L202    418B  [0.5.1] - 2026-12-05 -->
-<!--   L210    411B  [0.5.0] - 2026-12-05 -->
-<!--   L221    233B  [0.4.1] - 2026-12-04 -->
-<!--   L226    2.2K  [0.4.0] - 2026-12-03 -->
-<!--   L245    1.5K  [0.3.0] - 2026-12-02 -->
-<!--   L255    2.0K  [0.2.0] - 2026-12-02 -->
-<!--   L279    326B  [0.1.0] - Phase 0 Bootstrap -->
+<!--   L25      80B  Changelog -->
+<!--   L29      17B  [Unreleased] -->
+<!--   L31     483B  [0.13.0] - 2026-12-22 -->
+<!--   L40     1.2K  [0.12.0] - 2026-12-22 -->
+<!--   L52     2.0K  [0.11.0] - 2026-12-20 -->
+<!--   L72     2.7K  [0.10.1] - 2026-12-17 -->
+<!--   L91     3.1K  [0.10.0] - 2026-12-15 -->
+<!--   L118    5.0K  [0.9.0] - 2026-12-15 -->
+<!--   L153    4.0K  [0.8.0] - 2026-12-15 -->
+<!--   L183    184B  [0.7.0] - 2026-12-11 -->
+<!--   L189    418B  [0.6.2] - 2026-12-08 -->
+<!--   L196    358B  [0.6.1] - 2026-12-07 -->
+<!--   L201    326B  [0.6.0] - 2026-12-06 -->
+<!--   L212    418B  [0.5.1] - 2026-12-05 -->
+<!--   L220    411B  [0.5.0] - 2026-12-05 -->
+<!--   L231    233B  [0.4.1] - 2026-12-04 -->
+<!--   L236    2.2K  [0.4.0] - 2026-12-03 -->
+<!--   L255    1.5K  [0.3.0] - 2026-12-02 -->
+<!--   L265    2.0K  [0.2.0] - 2026-12-02 -->
+<!--   L289    326B  [0.1.0] - Phase 0 Bootstrap -->
 <!-- ======================= END NAV INDEX ======================= -->
 
 # Changelog
@@ -26,6 +27,15 @@
 All notable changes to `CODESYS-CLI` are documented in this file.
 
 ## [Unreleased]
+
+## [0.13.0] - 2026-12-22
+
+### Changed
+
+- Upgrade `Start.Cli.Kit` to `1.1.0` with `CodesysRing1SessionHost` warm daemon coordinator (`daemon status` exposes live `ring1` snapshot).
+- Add `CliRing1ProjectCache` for `.project` index metadata and PLCopen XML summary caching.
+- Enforce exclusive mutex coordination for Ring-1 headless IDE and OPC UA sessions.
+- Harden `Start.Cli.Kit.dll` alongside `Codesys.Core` and `Codesys.Cli` in a multi-module `Codesys.Protect` obfuscation pass.
 
 ## [0.12.0] - 2026-12-22
 
