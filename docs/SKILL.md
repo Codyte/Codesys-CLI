@@ -46,4 +46,5 @@ Use `codyte` MCP (`cli_run`/`cli_batch`) or `help <verb> --schema` (< 2 KB).
 <!-- BEGIN START-CLI FEEDBACK -->
 ## Feedback loop (`codesys feedback`)
 
-> Full manual truncated to stay <= 3 KB in showcase mirror. Complete package docs: https://startautomation.com.br/codesys-cli/
+Log real CLI bugs, gaps, and workarounds in `workspace/feedback.md` while working, never agent typos, never interrupting. At the end of a block offer to send. When the user asks to send feedback (also from the trial e-mail): run `codesys feedback --draft`, read the draft, drop false positives, add the user's own opinion in `## O`, then run `codesys feedback --file workspace/feedback.md --archive --apply`. The request is the approval, unless the user asked to read it first: then show the preview text and wait. For one remark use `codesys feedback --note "..."`. Never invent an opinion for the user; ask for it in one short question if they gave none.
+<!-- END START-CLI FEEDBACK -->
