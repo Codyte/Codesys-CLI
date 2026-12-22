@@ -33,7 +33,7 @@ Verbs:
   index-query --project P [--kind KIND] [--name NAME] [--filter Q]  Query cached project snapshot offline (summary|tree|pous|tasks|devices|libraries|pou|gvls|duts|unused|impact) [Ring 0]
   init [--dir DIR] [--apply]                  Install user-space codesys.cmd shim (zero-UAC) [Ring 0]
   daemon [status|start|stop] [--action ACTION] [--idle-sec N]  Inspect, start, or stop persistent codesys.exe named-pipe daemon [Ring 0]
-  feedback [--file F] [--draft] [--out FILE] [--max N] [--apply]  Preview, draft from telemetry, or send redacted friction report [Ring 0]
+  feedback [--note TEXT] [--title T] [--draft] [--out FILE] [--since ISO] [--all] [--file F] [--kind K] [--contact EMAIL] [--archive] [--history] [--max N] [--reset-cursor] [--workspace DIR] [--redact] [--dry-run] [--apply]  Preview, draft, or send redacted feedback [Ring 0]
   run --project P --steps SPEC [--ide EXE] [--profile NAME] [--timeout SEC] [--create] [--stop-on-error] [--check] [--digest] [--apply]  Execute single-boot headless IDE steps [Ring 1]
   batch --project P --steps SPEC [--ide EXE] [--profile NAME] [--timeout SEC] [--create] [--stop-on-error] [--check] [--digest] [--apply]  Alias for run: single-boot headless IDE batch [Ring 1]
   tree --project P [--max-depth N] [--filter Q] [--ide EXE] [--profile NAME] [--timeout SEC]  Inspect project object tree via headless IDE [Ring 1]

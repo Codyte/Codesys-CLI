@@ -6,7 +6,7 @@
 <!--   L21     826B  1. Calling the CLI -->
 <!--   L37     1.6K  2. Three-Ring Model (55 Verbs) -->
 <!--   L57     2.1K  3. Core Invariants -->
-<!--   L84     233B  4. Exit Codes -->
+<!--   L84     338B  4. Exit Codes -->
 <!-- ======================= END NAV INDEX ======================= -->
 
 # AGENTS.md — Operating Manual for CODESYS-CLI (`codesys`)
@@ -90,4 +90,5 @@ pwsh -NoProfile -File scripts/codesys.ps1 batch --project path/to/Demo.project -
 | `0` | Success |
 | `1` | Runtime / unexpected error |
 | `2` | Usage error (unknown verb, unknown option, needless `--apply`, missing value) |
-| `3` | File not found / I/O input error |
+| `3` | License error (`license-missing`/`expired`/`invalid`/`unverified`) or file not found |
+| `4` | Lock contention / timeout (`lock-timeout`) |

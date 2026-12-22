@@ -1,23 +1,23 @@
 <!-- ====================== BEGIN NAV INDEX ====================== -->
 <!-- NAV INDEX — auto-generated symbol map (refresh via the navindex skill: https://github.com/Codyte/navindex) -->
 <!--   L23      80B  Changelog -->
-<!--   L27      17B  [Unreleased] -->
-<!--   L29     2.0K  [0.11.0] - 2026-12-20 -->
-<!--   L49     2.7K  [0.10.1] - 2026-12-17 -->
-<!--   L68     3.1K  [0.10.0] - 2026-12-15 -->
-<!--   L95     5.0K  [0.9.0] - 2026-12-15 -->
-<!--   L130    4.0K  [0.8.0] - 2026-12-15 -->
-<!--   L160    184B  [0.7.0] - 2026-12-11 -->
-<!--   L166    418B  [0.6.2] - 2026-12-08 -->
-<!--   L173    358B  [0.6.1] - 2026-12-07 -->
-<!--   L178    326B  [0.6.0] - 2026-12-06 -->
-<!--   L189    418B  [0.5.1] - 2026-12-05 -->
-<!--   L197    411B  [0.5.0] - 2026-12-05 -->
-<!--   L208    233B  [0.4.1] - 2026-12-04 -->
-<!--   L213    2.2K  [0.4.0] - 2026-12-03 -->
-<!--   L232    1.5K  [0.3.0] - 2026-12-02 -->
-<!--   L242    2.0K  [0.2.0] - 2026-12-02 -->
-<!--   L266    326B  [0.1.0] - Phase 0 Bootstrap -->
+<!--   L27     1.2K  [Unreleased] -->
+<!--   L39     2.0K  [0.11.0] - 2026-12-20 -->
+<!--   L59     2.7K  [0.10.1] - 2026-12-17 -->
+<!--   L78     3.1K  [0.10.0] - 2026-12-15 -->
+<!--   L105    5.0K  [0.9.0] - 2026-12-15 -->
+<!--   L140    4.0K  [0.8.0] - 2026-12-15 -->
+<!--   L170    184B  [0.7.0] - 2026-12-11 -->
+<!--   L176    418B  [0.6.2] - 2026-12-08 -->
+<!--   L183    358B  [0.6.1] - 2026-12-07 -->
+<!--   L188    326B  [0.6.0] - 2026-12-06 -->
+<!--   L199    418B  [0.5.1] - 2026-12-05 -->
+<!--   L207    411B  [0.5.0] - 2026-12-05 -->
+<!--   L218    233B  [0.4.1] - 2026-12-04 -->
+<!--   L223    2.2K  [0.4.0] - 2026-12-03 -->
+<!--   L242    1.5K  [0.3.0] - 2026-12-02 -->
+<!--   L252    2.0K  [0.2.0] - 2026-12-02 -->
+<!--   L276    326B  [0.1.0] - Phase 0 Bootstrap -->
 <!-- ======================= END NAV INDEX ======================= -->
 
 # Changelog
@@ -25,6 +25,16 @@
 All notable changes to `CODESYS-CLI` are documented in this file.
 
 ## [Unreleased]
+
+### Changed
+
+- Adopt `Start.Cli.Kit` `1.0.0` NuGet package (`packages/Start.Cli.Kit.1.0.0.nupkg` + repo-root `nuget.config`) in `Codesys.Core` for standalone-CI compatibility while keeping `Codesys.Shim` (`net48`) single-EXE standalone with synced Kit sources.
+- Migrate `feedback` to Feedback Standard v2 (`CliFeedbackCommand`: `--note`, `--draft`, `--file`/positional, `--history`, `--reset-cursor`, `--kind`, `--contact`, `--archive`, `--workspace`, `--redact`, 20 canonical JSON keys, exit `3` on `license-missing`).
+- Delegate `CommercialLicense` to `CliLicenseEngine` (RSA-3072 SHA-256 + DPAPI S1-S3/R1-R5) and expose `license: { state, kind, expiresAt, next }` on `diag --brief`.
+- Route project and Ring-0 file write locks through `CliWriteLock` (`lock-timeout`, exit `4`) with atomic writes via `CliWriteBackup.WriteBytesAtomically`.
+- Standardize `PlcRuleFinding` (`rules-check`) and `IoManifestFinding` (`io-manifest`) with `ruleId`, `objectId`, and `next` fields.
+- Split internal rules checker and headless driver script modules into smaller partial files (`<= 566` lines each) with byte-for-byte identical output.
+- Slim `SKILL.md` under `3 KB` and move extended workflow recipes to `references/workflows.md`.
 
 ## [0.11.0] - 2026-12-20
 

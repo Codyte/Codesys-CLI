@@ -10,20 +10,20 @@
 <!--   L102     13B  7. Dados -->
 <!--   L104    436B  7.1 Licença definitiva: uma ativação, depois nenhuma conexão -->
 <!--   L111    1.2K  7.2 Ativação: uma única requisição -->
-<!--   L125    1.1K  7.3 Dados do cadastro de avaliação -->
-<!--   L144    943B  7.4 Dados da compra -->
-<!--   L156    492B  7.5 Operadores e tratamento fora do Brasil -->
-<!--   L164    337B  7.6 O que nunca sai da máquina do Licenciado -->
-<!--   L170    436B  7.7 Direitos do titular -->
-<!--   L177    706B  7.8 Relatório de atrito (opcional) -->
-<!--   L187    457B  8. Suporte e atualizações -->
-<!--   L194    198B  9. Rescisão -->
-<!--   L199    108B  10. Foro -->
+<!--   L125    1.7K  7.3 Dados do cadastro de avaliação -->
+<!--   L149    943B  7.4 Dados da compra -->
+<!--   L161    492B  7.5 Operadores e tratamento fora do Brasil -->
+<!--   L169    337B  7.6 O que nunca sai da máquina do Licenciado -->
+<!--   L175    436B  7.7 Direitos do titular -->
+<!--   L182    706B  7.8 Relatório de atrito (opcional) -->
+<!--   L192    457B  8. Suporte e atualizações -->
+<!--   L199    198B  9. Rescisão -->
+<!--   L204    108B  10. Foro -->
 <!-- ======================= END NAV INDEX ======================= -->
 
 # Contrato de licença de uso: CODESYS-CLI
 
-**Versão 2026-12.3.** Esta é a versão deste contrato que o Licenciado aceita no momento da compra.
+**Versão 2026-12.4.** Esta é a versão deste contrato que o Licenciado aceita no momento da compra.
 
 **Licenciante:** START Automação Industrial Ltda, CNPJ 67.756.261/0001-07, Rua Francisco Hilário Rebelo, 52,
 Ponte Grande, Lages/SC, CEP 88523-474.
@@ -134,12 +134,17 @@ corporativo. O Licenciante registra, desse cadastro:
 | número de série da licença de avaliação | ligar o cadastro à licença entregue |
 | data e hora do cadastro e da ativação | delimitar o período gratuito de 14 dias |
 | endereço IP de origem | conter abuso automatizado do cadastro |
+| idioma da página do cadastro | enviar as mensagens de acompanhamento no idioma usado no pedido |
+| resposta e comentário sobre o teste (quando enviados) | dar suporte e melhorar o Software |
 
-A finalidade é exclusivamente impedir o uso repetido do período gratuito e conter abuso (base legal:
-legítimo interesse, art. 7º, IX, da Lei 13.709/2018 — LGPD). Esses dados não são usados para publicidade
-nem compartilhados com terceiros fora dos operadores da seção 7.5. **O endereço IP é apagado
-automaticamente após 90 dias**, por rotina diária do próprio sistema. Os demais dados são mantidos enquanto
-durar a finalidade acima.
+A finalidade é impedir o uso repetido do período gratuito, conter abuso e acompanhar a avaliação (base legal:
+legítimo interesse, art. 7º, IX, da Lei 13.709/2018 — LGPD). Para acompanhar a avaliação, o Licenciante pode
+enviar ao e-mail cadastrado até duas mensagens por avaliação: uma de ajuda com a instalação e uma perto do
+fim do teste, com pedido de opinião e o endereço de compra. Toda mensagem traz um link para não receber mais,
+e as respostas são usadas apenas para dar suporte e melhorar o Software. Esta regra vale para os cadastros
+feitos a partir desta versão. Fora isso, esses dados não são usados para publicidade nem compartilhados com
+terceiros fora dos operadores da seção 7.5. **O endereço IP é apagado automaticamente após 90 dias**, por
+rotina diária do próprio sistema. Os demais dados são mantidos enquanto durar a finalidade acima.
 
 ### 7.4 Dados da compra
 
