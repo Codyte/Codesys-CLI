@@ -41,7 +41,7 @@ pwsh -NoProfile -File scripts/codesys.ps1 batch --project path/to/Demo.project -
 - **Ring 0 (Offline Pure C#, < 100 ms, 26 verbs):** No IDE, no COM, no SoftPLC. Safe to run
   concurrently. Includes `version`, `changelog`, `license`, `help` (`--json`, `--ring`, `--schema`, `--search`),
   `kb` (`--oem`), `capabilities`, `diag`, `env`, `spec-build`, `parse-plcopen`, `diff-plcopen`, `gen-pou`,
-  `gen-gvl`, `gen-dut`, `graph-plcopen`, `lint-st`, `rules-check` (`PLC001`–`PLC014`), `check-st-refactor`,
+  `gen-gvl`, `gen-dut`, `graph-plcopen`, `lint-st`, `rules-check` (`PLC001`–`PLC020`), `check-st-refactor`,
   `inspect-archive`, `export-doc`, `io-manifest`, `index-sync` (cold sync uses Ring 1 once; warm hit < 100 ms), `index-query`,
   `init`, `daemon`, and `feedback`.
 - **Ring 1 (Headless IDE Scripting — Active, 25 verbs):** Drives `CODESYS.exe` or OEM IDE
